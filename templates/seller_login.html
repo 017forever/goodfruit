@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}賣家登入{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>賣家登入</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+<form method="post" class="col-md-5">
+  <div class="mb-3">
+    <label class="form-label" for="account">帳號（或 Email）</label>
+    <input class="form-control" id="account" name="account" autocomplete="username" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="password">密碼</label>
+    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <button class="btn btn-brand">登入</button>
+</form>
+<p class="mt-4 text-secondary">還沒有帳號？<a href="{{ url_for('seller_register') }}">幫家裡的農場註冊一個</a></p>
+</div></section>
+{% endblock %}

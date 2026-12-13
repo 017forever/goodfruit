@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}預購完成{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>預購完成，謝謝 {{ name }}！</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+<p>你預購了 {{ qty }} {{ product.unit }}「{{ product.title }}」，農家會再用你留下的聯絡方式聯繫你。</p>
+<p class="text-secondary">這項商品目前還剩 {{ product.stock }} {{ product.unit }}。</p>
+<a class="btn btn-outline-brand" href="{{ url_for('products') }}">繼續逛逛</a>
+</div></section>
+{% endblock %}

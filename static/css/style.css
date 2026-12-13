@@ -1,0 +1,137 @@
+/* 設計方向：深墨綠 × 燕麥杏色的深淺碰撞，琥珀金點綴（60 / 30 / 10） */
+:root {
+  --bg: #F5EFE6;        /* 主背景 60%：燕麥杏色 */
+  --bg-soft: #FAF6F0;   /* 卡片、次背景 */
+  --green: #1B3B2B;     /* 主視覺 30%：深墨綠，取代純黑 */
+  --green-2: #234234;
+  --gold: #D99B26;      /* 強調 10%：暖琥珀金 */
+  --terra: #C85A32;     /* 次強調：赤陶橘 */
+  --line: rgba(27, 59, 43, .14);
+  --radius: 18px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--green);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+}
+h1, h2, h3, .display { font-family: "Noto Serif TC", "Noto Sans TC", serif; font-weight: 700; letter-spacing: .02em; }
+a { color: var(--terra); }
+.text-secondary, .muted { color: rgba(27, 59, 43, .68) !important; }
+
+/* ---------- 導覽列與頁尾（深色） ---------- */
+.site-nav { background: var(--green); }
+.site-nav .navbar-brand { color: var(--bg) !important; font-family: "Noto Serif TC", serif; font-weight: 700; letter-spacing: .08em; }
+.site-nav .nav-link { color: rgba(245, 239, 230, .82) !important; }
+.site-nav .nav-link:hover { color: var(--gold) !important; }
+.site-nav .navbar-toggler { border-color: rgba(245, 239, 230, .4); }
+.site-nav .navbar-toggler-icon { filter: invert(1); }
+.site-footer { background: var(--green); color: rgba(245, 239, 230, .75); }
+.site-footer a { color: var(--gold); }
+
+/* ---------- 按鈕 ---------- */
+.btn { border-radius: 999px; padding: .6rem 1.4rem; font-weight: 700; transition: transform .2s, background .2s, color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-brand { background: var(--gold); border: 2px solid var(--gold); color: var(--green); }
+.btn-brand:hover, .btn-brand:focus { background: #c48a1d; border-color: #c48a1d; color: var(--green); }
+.btn-outline-brand { background: transparent; border: 2px solid currentColor; color: var(--green); }
+.btn-outline-brand:hover { background: var(--green); color: var(--bg); border-color: var(--green); }
+.sec-dark .btn-outline-brand { color: var(--bg); }
+.sec-dark .btn-outline-brand:hover { background: var(--bg); color: var(--green); border-color: var(--bg); }
+.btn-sm { padding: .3rem .9rem; }
+
+/* ---------- 深淺區塊 ---------- */
+.sec { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.sec-dark { background: var(--green); color: var(--bg); }
+.sec-dark .muted, .sec-dark .text-secondary { color: rgba(245, 239, 230, .72) !important; }
+.sec-dark a:not(.btn) { color: var(--gold); }
+.sec-light { background: var(--bg); }
+.sec-soft { background: var(--bg-soft); }
+.eyebrow { font-size: .85rem; letter-spacing: .25em; color: var(--gold); font-weight: 700; margin-bottom: .75rem; }
+.sec-light .eyebrow, .sec-soft .eyebrow { color: var(--terra); }
+.sec-title { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+
+/* 首頁主視覺 */
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.1; }
+.hero .lead { font-size: clamp(1.05rem, 2vw, 1.35rem); max-width: 40rem; }
+.stat { border-top: 2px solid rgba(217, 155, 38, .6); padding-top: 1rem; }
+.stat-number { font-family: "Noto Serif TC", serif; font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; color: var(--gold); line-height: 1.1; }
+
+/* 編號清單（流程、對象） */
+.num { font-family: "Noto Serif TC", serif; font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1; }
+.sec-light .num, .sec-soft .num { color: var(--terra); }
+.step { border-top: 1px solid var(--line); padding-top: 1.25rem; height: 100%; }
+.sec-dark .step { border-color: rgba(245, 239, 230, .18); }
+
+/* 卡片 */
+.card { border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-soft); color: var(--green); overflow: hidden;
+        transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(27, 59, 43, .14); }
+.sec-dark .card { background: var(--green-2); border-color: rgba(245, 239, 230, .12); color: var(--bg); }
+.sec-dark .card .text-secondary { color: rgba(245, 239, 230, .7) !important; }
+.card-img-top { background: var(--bg); }
+.crop-thumb { width: 44px; height: 36px; border-radius: 10px; object-fit: cover; background: var(--bg); }
+.tag-defect { display: inline-block; padding: .1rem .7rem; border-radius: 999px; background: rgba(200, 90, 50, .1);
+              color: var(--terra); border: 1px solid rgba(200, 90, 50, .4); font-size: .85rem; }
+.price { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.25rem; }
+
+/* 頁首（內頁） */
+.page-head { background: var(--green); color: var(--bg); padding: 3rem 0 2.5rem; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0; }
+
+/* 行情與儀表板 */
+.panel { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.kpi { font-family: "Noto Serif TC", serif; font-size: 2.4rem; font-weight: 700; color: var(--terra); line-height: 1.1; }
+.suggest-box { border-left: 4px solid var(--gold); background: rgba(217, 155, 38, .1); border-radius: 10px; padding: .75rem 1rem; }
+
+/* 常見問題 */
+.faq details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; }
+.faq summary::after { content: "+"; color: var(--terra); font-size: 1.4rem; line-height: 1; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: .75rem 0 0; }
+
+/* 表單、表格 */
+.form-control, .form-select { border-radius: 12px; border-color: var(--line); background: #fff; }
+.form-control:focus, .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(217, 155, 38, .25); }
+.table { --bs-table-bg: transparent; color: var(--green); }
+
+/* ---------- 捲動動畫：往下滑時淡入上移 ---------- */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .12s; }
+.reveal-delay-2 { transition-delay: .24s; }
+.reveal-delay-3 { transition-delay: .36s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .card:hover { transform: none; }
+}
+.sec-dark a.card, .sec-dark a.card:hover { color: var(--bg); }
+.sec-dark a.card h3 { color: var(--gold); }
+
+.recent-ref{border-left:3px solid var(--gold);padding:.5rem .75rem;background:rgba(217,155,38,.08);border-radius:0}
+
+/* AI 小幫手 */
+.chatbot{position:fixed;right:20px;bottom:20px;z-index:1050}
+.chat-toggle{background:var(--green);color:var(--bg);border:2px solid var(--gold);border-radius:999px;padding:.7rem 1.2rem;font-weight:700;box-shadow:0 6px 20px rgba(27,59,43,.3)}
+.chat-toggle:hover{background:var(--gold);color:var(--green)}
+.chat-panel{width:min(360px,calc(100vw - 40px));height:min(520px,calc(100vh - 100px));background:var(--bg-soft);border:1px solid rgba(27,59,43,.2);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(27,59,43,.25)}
+.chat-head{background:var(--green);color:var(--bg);padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center}
+.chat-close{background:none;border:0;color:var(--bg);font-size:1.1rem}
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:85%;padding:.55rem .8rem;border-radius:12px;white-space:pre-wrap;line-height:1.6;font-size:.95rem}
+.msg.bot{background:#fff;border:1px solid rgba(27,59,43,.12);align-self:flex-start;color:var(--green)}
+.msg.me{background:var(--green);color:var(--bg);align-self:flex-end}
+.msg.wait{opacity:.6}
+.msg.err{border-color:var(--terra);color:var(--terra)}
+.chat-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chat-chips button{background:none;border:1px solid var(--gold);color:var(--green);border-radius:999px;padding:.3rem .7rem;font-size:.85rem}
+.chat-chips button:hover{background:var(--gold)}
+.chat-form{display:flex;gap:.5rem;padding:.6rem;border-top:1px solid rgba(27,59,43,.12)}
+.chat-form input{flex:1;border:1px solid rgba(27,59,43,.25);border-radius:999px;padding:.4rem .8rem}
+.chat-note{font-size:.75rem;color:#6b6b6b;padding:0 .8rem .5rem}
+.badge-demo{font-size:.7rem;font-weight:500;vertical-align:middle;border:1px solid var(--terra);color:var(--terra);border-radius:999px;padding:.05rem .5rem}
+.guide-steps{padding-left:1.2rem}
+.guide-steps li{margin-bottom:.9rem;line-height:1.8}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}賣家註冊{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>賣家註冊</h1>
+  <p class="mb-0">幫家裡的農場開一個帳號，就能上架格外品、查看預購訂單。</p></div></section>
+<section class="sec-light py-5"><div class="container">
+
+{% for e in errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+
+<form method="post" class="col-md-6">
+  <div class="mb-3">
+    <label class="form-label" for="account">帳號（可以直接用 Email）</label>
+    <input class="form-control" id="account" name="account" value="{{ form.get('account', '') }}"
+           autocomplete="username" required maxlength="40">
+    <div class="form-text">3～40 個字，英文、數字或 Email。</div>
+  </div>
+  <div class="row">
+    <div class="col-sm-6 mb-3">
+      <label class="form-label" for="password">密碼</label>
+      <input class="form-control" id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+      <div class="form-text">至少 6 個字元。</div>
+    </div>
+    <div class="col-sm-6 mb-3">
+      <label class="form-label" for="password2">再輸入一次密碼</label>
+      <input class="form-control" id="password2" name="password2" type="password" minlength="6" autocomplete="new-password" required>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="farm_name">農場名稱</label>
+    <input class="form-control" id="farm_name" name="farm_name" value="{{ form.get('farm_name', '') }}"
+           placeholder="例如：林家文旦園" required maxlength="30">
+    <div class="form-text">會顯示在你上架的商品上，讓消費者知道是哪一家種的。</div>
+  </div>
+  <div class="mb-4">
+    <label class="form-label" for="location">所在地</label>
+    <select class="form-select" id="location" name="location" required>
+      <option value="">請選擇</option>
+      {% for loc in locations %}
+      <option {% if form.get('location') == loc %}selected{% endif %}>{{ loc }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-brand">註冊</button>
+</form>
+<p class="mt-4 text-secondary">已經有帳號了？<a href="{{ url_for('seller_login') }}">直接登入</a></p>
+</div></section>
+{% endblock %}

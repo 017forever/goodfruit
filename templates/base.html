@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}好果不看臉{% endblock %}｜台南格外品惜食平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav class="navbar navbar-expand-lg site-nav py-3">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('index') }}">好果不看臉</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          {% for c in crop_map.values() %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('crop_page', crop_id=c.id) }}">{{ c.name }}</a></li>
+          {% endfor %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('products') }}">所有商品</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('impact') }}">惜食成果</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('guide') }}">使用說明</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">關於</a></li>
+          {% if session.seller_id %}
+          <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="{{ url_for('seller') }}">{{ session.farm_name }}的後台</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('seller_logout') }}">登出</a></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('seller_login') }}">登入</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="{{ url_for('seller_register') }}">我要上架</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}<div class="container pt-3">{% for m in messages %}<div class="alert alert-warning mb-0">{{ m }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer py-5">
+  <div class="container d-md-flex justify-content-between">
+    <div>
+      <div class="fw-bold mb-1" style="font-family:'Noto Serif TC',serif;color:#F5EFE6">好果不看臉</div>
+      <div class="small">台南格外品惜食平台｜動態網頁設計期末專題｜果然農藝</div>
+    </div>
+    <div class="small mt-3 mt-md-0">對應 SDG 12.3 減少糧食損失・SDG 13 氣候行動｜<a href="{{ url_for('about') }}">資料來源</a></div>
+  </div>
+</footer>
+{# AI 小幫手：每頁右下角的聊天泡泡 #}
+<div class="chatbot" id="chatbot">
+  <div class="chat-panel d-none" id="chat-panel" role="dialog" aria-label="AI 小幫手">
+    <div class="chat-head">
+      <div><strong>AI 小幫手</strong><div class="small">只根據本站資料回答</div></div>
+      <button type="button" class="chat-close" id="chat-close" aria-label="關閉">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="msg bot">你好！我可以介紹這個網站、三種作物的產季、行情和營養，也可以教你怎麼上架或預購。</div>
+      <div class="chat-chips" id="chat-chips">
+        <button type="button">這個網站在做什麼？</button>
+        <button type="button">文旦現在批發價多少？</button>
+        <button type="button">吃龍眼有什麼好處？</button>
+        <button type="button">我要怎麼上架商品？</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" maxlength="300" placeholder="輸入問題…" autocomplete="off" aria-label="輸入問題">
+      <button class="btn btn-brand btn-sm">送出</button>
+    </form>
+    <div class="chat-note">AI 可能出錯，價格與營養請以作物頁資料為準。</div>
+  </div>
+  <button type="button" class="chat-toggle" id="chat-toggle" aria-label="開啟 AI 小幫手">AI 小幫手</button>
+</div>
+
+<script>window.CHAT_URL = "{{ url_for('ai_chat') }}";</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reveal.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

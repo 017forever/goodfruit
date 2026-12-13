@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}預購 {{ product.title }}{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>預購：{{ product.title }}</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+<p class="text-secondary">NT$ {{ product.price }} / {{ product.unit }}・剩 {{ product.stock }} {{ product.unit }}{% if product.ship_month %}・預計 {{ product.ship_month }} 出貨{% endif %}</p>
+{% if product.farm_name %}<p class="text-secondary">由 {{ product.farm_name }} 上架</p>{% endif %}
+<p><span class="tag-defect">瑕疵：{{ product.defect_type or '未填' }}</span></p>
+
+{% for e in errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+
+<form method="post" class="col-md-6">
+  <div class="mb-3">
+    <label class="form-label" for="name">姓名</label>
+    <input class="form-control" id="name" name="name" value="{{ form.get('name', '') }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="contact">聯絡方式（電話或 Email）</label>
+    <input class="form-control" id="contact" name="contact" value="{{ form.get('contact', '') }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="qty">數量（{{ product.unit }}）</label>
+    <input class="form-control" id="qty" name="qty" type="number" min="1" max="{{ product.stock }}" value="{{ form.get('qty', 1) }}" required>
+  </div>
+  <button class="btn btn-brand" {% if product.stock <= 0 %}disabled{% endif %}>送出預購</button>
+</form>
+</div></section>
+{% endblock %}

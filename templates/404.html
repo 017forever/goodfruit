@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}找不到頁面{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>找不到這個頁面</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+<a href="{{ url_for('index') }}">回首頁</a>
+</div></section>
+{% endblock %}

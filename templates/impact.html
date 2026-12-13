@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}惜食成果{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="eyebrow">SDG 12.3 減少糧食損失</div>
+    <h1>惜食成果儀表板</h1>
+  </div>
+</section>
+
+<section class="sec sec-light">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4 reveal"><div class="panel h-100">
+        <div class="small muted">救回的格外品</div>
+        <div class="kpi"><span data-count="{{ totals.kg }}">0</span> 公斤</div></div></div>
+      <div class="col-md-4 reveal reveal-delay-1"><div class="panel h-100">
+        <div class="small muted">預購訂單</div>
+        <div class="kpi"><span data-count="{{ totals.orders }}">0</span> 筆</div></div></div>
+      <div class="col-md-4 reveal reveal-delay-2"><div class="panel h-100">
+        <div class="small muted">上架過的商品</div>
+        <div class="kpi"><span data-count="{{ totals.products }}">0</span> 件</div></div></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7 reveal"><div class="panel h-100">
+        <h2 class="h5">各作物救回的公斤數</h2>
+        <canvas id="impact-chart" height="180" aria-label="各作物救回的公斤數"></canvas>
+      </div></div>
+      <div class="col-lg-5 reveal reveal-delay-1"><div class="panel h-100">
+        <h2 class="h5">明細</h2>
+        <table class="table mb-0">
+          <thead><tr><th>作物</th><th class="text-end">公斤</th><th class="text-end">訂單</th><th class="text-end">商品</th></tr></thead>
+          <tbody>
+          {% for r in rows %}
+            <tr><td>{{ r.name }}<div class="small muted">台南{{ r.district }}</div></td>
+                <td class="text-end">{{ r.kg }}</td><td class="text-end">{{ r.orders }}</td><td class="text-end">{{ r.products }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <p class="small muted mt-4">計算方式：每筆預購的數量 × 該商品每單位公斤數，加總即為救回的格外品重量。</p>
+    {% if has_demo %}<p class="small mt-1" style="color:var(--terra)">目前數字包含展示用的範例訂單。</p>{% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  window.IMPACT = {{ rows | tojson }};
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!window.Chart) return;
+    new Chart(document.getElementById("impact-chart"), {
+      type: "bar",
+      data: { labels: IMPACT.map(r => r.name),
+              datasets: [{ label: "公斤", data: IMPACT.map(r => r.kg),
+                           backgroundColor: ["#1B3B2B", "#D99B26", "#C85A32"], borderRadius: 8 }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: "公斤" } } } },
+    });
+  });
+</script>
+{% endblock %}

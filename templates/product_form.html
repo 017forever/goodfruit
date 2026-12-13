@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ '上架新商品' if mode == 'new' else '編輯商品' }}{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>{{ '上架新商品' if mode == 'new' else '編輯商品' }}</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+{% for e in errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+
+<form method="post" class="col-lg-8" id="product-form">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="crop_id">作物</label>
+      <select class="form-select" id="crop_id" name="crop_id" required>
+        <option value="">請選擇</option>
+        {% for c in crops %}
+        <option value="{{ c.id }}" {% if product.crop_id == c.id %}selected{% endif %}
+                data-defects="{{ c.defects | join('|') }}" data-variants='{{ c.price_variants | tojson }}'>{{ c.name }}（台南{{ c.district }}）</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="defect_type">瑕疵類型</label>
+      <input class="form-control" id="defect_type" name="defect_type" list="defect-options"
+             value="{{ product.defect_type or '' }}" placeholder="例如：果皮風斑擦痕" required>
+      <datalist id="defect-options"></datalist>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="title">商品名稱</label>
+      <input class="form-control" id="title" name="title" value="{{ product.title or '' }}" placeholder="例如：麻豆老欉文旦 風斑格外品 10 台斤" required>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="note">補充說明（給 AI 參考）</label>
+      <input class="form-control" id="note" name="note" value="{{ product.note or '' }}" placeholder="例如：颱風擦傷只在表皮，果肉正常">
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">商品介紹</label>
+      <textarea class="form-control" id="description" name="description" rows="4">{{ product.description or '' }}</textarea>
+      <button type="button" class="btn btn-outline-brand btn-sm mt-2" id="ai-btn">用 AI 產生介紹</button>
+      <span class="small text-secondary ms-2" id="ai-status"></span>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="unit">單位</label>
+      <input class="form-control" id="unit" name="unit" value="{{ product.unit or '箱' }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="unit_kg">每單位重量（公斤）</label>
+      <input class="form-control" id="unit_kg" name="unit_kg" type="number" step="0.1" min="0.1" value="{{ product.unit_kg or '' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="defect_level">瑕疵程度</label>
+      <select class="form-select" id="defect_level" name="defect_level">
+        {% for key, lv in levels.items() %}
+        <option value="{{ key }}" {% if (product.defect_level or 'medium') == key %}selected{% endif %}>{{ lv.label }}（批發價 × {{ lv.factor }}）</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6 d-none" id="variant-wrap">
+      <label class="form-label" for="price_variant">商品形態（對應不同的批發行情）</label>
+      <select class="form-select" id="price_variant" name="price_variant" data-current="{{ product.price_variant or 'fresh' }}"></select>
+    </div>
+    <div class="col-12">
+      <button type="button" class="btn btn-outline-brand btn-sm" id="price-btn">依農業部批發行情算建議售價</button>
+      <div class="suggest-box mt-2 d-none" id="price-result"></div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="price">售價（元／單位）</label>
+      <input class="form-control" id="price" name="price" type="number" min="1" value="{{ product.price or '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="stock">數量</label>
+      <input class="form-control" id="stock" name="stock" type="number" min="0" value="{{ product.stock if product.stock is not none else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="ship_month">預計出貨</label>
+      <input class="form-control" id="ship_month" name="ship_month" value="{{ product.ship_month or '' }}" placeholder="例如：2027 年 9 月">
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="safe_checked" name="safe_checked" {% if product.safe_checked %}checked{% endif %} required>
+        <label class="form-check-label" for="safe_checked">我確認這批商品是正常採收，不是落果、沒有腐爛，只有外觀或規格問題。</label>
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-brand mt-3">{{ '上架' if mode == 'new' else '儲存' }}</button>
+  <a class="btn btn-link mt-3" href="{{ url_for('seller') }}">取消</a>
+</form>
+</div></section>
+{% endblock %}
+{% block scripts %}
+<script>window.AI_URL = "{{ url_for('ai_description') }}"; window.PRICE_BASE = "{{ url_for('api_price', crop_id='CROP') }}";</script>
+<script src="{{ url_for('static', filename='js/seller.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="綠竹筍插圖">
+  <rect width="200" height="160" fill="#FBF0DC"/>
+  <path d="M70 140 C66 104 82 58 118 26 C126 60 136 104 130 140 Z" fill="#E7C27A" stroke="#7A5A3A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M74 112 C94 104 112 104 128 112 M80 86 C96 78 112 78 126 86 M92 60 C102 54 112 54 120 60" fill="none" stroke="#A8803F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 140 L130 140" stroke="#7A5A3A" stroke-width="3"/>
+  <ellipse cx="100" cy="146" rx="44" ry="6" fill="#E9D9B8"/>
+</svg>

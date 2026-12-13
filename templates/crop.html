@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ crop.name }}{% endblock %}
+{% block content %}
+<section class="sec sec-dark">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-7">
+        <div class="eyebrow reveal">台南{{ crop.district }}・產季 {{ crop.season }}</div>
+        <h1 class="display reveal reveal-delay-1" style="font-size:clamp(2.6rem,7vw,4.5rem)">{{ crop.name }}</h1>
+        <p class="lead muted reveal reveal-delay-2">{{ crop.intro }}</p>
+        <p class="reveal reveal-delay-3" style="color:var(--gold)">{{ crop.climate }}</p>
+      </div>
+      <div class="col-md-5 reveal"><img src="{{ url_for('static', filename=crop.image) }}" alt="{{ crop.name }}插圖" class="img-fluid rounded-4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-light">
+  <div class="container">
+    <div class="eyebrow reveal">批發行情</div>
+    <h2 class="sec-title reveal">{{ crop.name }}批發價 <span class="fs-5 muted" id="price-period"></span></h2>
+    <div class="panel reveal" id="price-panel" data-crop="{{ crop.id }}">
+      <p class="muted mb-0" id="price-status">正在讀取農業部農產品交易行情…</p>
+      <div class="row g-4 d-none" id="price-body">
+        <div class="col-md-4">
+          <div class="small muted">交易量加權平均價</div>
+          <div class="kpi"><span id="price-avg"></span> <span class="fs-6">元/公斤</span></div>
+          <div class="small muted mt-2">區間 <span id="price-range"></span> 元/公斤・<span id="price-days"></span> 個交易日</div>
+          <div class="small muted mt-2" id="price-markets"></div>
+          <div class="recent-ref mt-3 d-none" id="price-recent"></div>
+        </div>
+        <div class="col-md-8"><canvas id="price-chart" height="140" aria-label="批發平均價走勢"></canvas></div>
+      </div>
+      <p class="small muted mt-3 mb-0">資料來源：農業部資料開放平臺「農產品交易行情」（政府資料開放授權條款）。批發價僅供參考，不等於零售價。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-soft">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-md-6 reveal">
+        <div class="eyebrow">上架規則</div>
+        <h2 class="h3">可以上架的格外品</h2>
+        <ul>{% for d in crop.defects %}<li>{{ d }}</li>{% endfor %}</ul>
+        <h2 class="h3 mt-4">不可以上架</h2>
+        <ul style="color:var(--terra)">{% for d in crop.not_allowed %}<li>{{ d }}</li>{% endfor %}</ul>
+      </div>
+      <div class="col-md-6 reveal reveal-delay-1">
+        <div class="eyebrow">挑選與保存</div>
+        <h2 class="h3">買回家這樣挑、這樣放</h2>
+        <ul>{% for t in crop.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if crop.nutrition %}
+<section class="sec sec-dark">
+  <div class="container">
+    <div class="eyebrow reveal">營養</div>
+    <h2 class="sec-title reveal">吃{{ crop.name }}的好處</h2>
+    <p class="lead reveal">{{ crop.nutrition.per100g }}</p>
+    <div class="row g-5 mt-1">
+      <div class="col-md-6 reveal">
+        <h3 class="h5">好處</h3>
+        <ul>{% for b in crop.nutrition.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      <div class="col-md-6 reveal reveal-delay-1">
+        <h3 class="h5">這些人要注意</h3>
+        <ul>{% for b in crop.nutrition.cautions %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <p class="small mt-3 mb-0 reveal" style="opacity:.75">營養數值為每 100 公克的參考值，依品種與產地會有差異；本站不提供醫療建議，有疾病或正在服藥的人請先諮詢醫師或營養師。</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec-light">
+  <div class="container">
+    <div class="eyebrow reveal">商品</div>
+    <h2 class="sec-title reveal">{{ crop.name }}的格外品</h2>
+    {% if products %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for p in products %}{% include "_product_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">目前還沒有{{ crop.name }}的商品。</p>
+    {% endif %}
+
+    <h2 class="h4 mt-5 reveal">延伸閱讀與出處</h2>
+    <ul class="reveal">
+      {% for s in crop.sources + (crop.nutrition.sources if crop.nutrition else []) %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>window.PRICE_URL = "{{ url_for('api_price', crop_id=crop.id) }}";</script>
+<script src="{{ url_for('static', filename='js/price.js') }}"></script>
+{% endblock %}

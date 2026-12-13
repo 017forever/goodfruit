@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}使用說明{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>使用說明</h1>
+  <p class="mb-0">農家子女幫爸媽上架，消費者用預購支持下一季的格外品。</p></div></section>
+
+<section class="sec sec-light">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 reveal">
+        <div class="eyebrow">農家子女</div>
+        <h2 class="h3 mb-4">怎麼上架格外品</h2>
+        <ol class="guide-steps">
+          <li><strong>註冊帳號</strong>：按右上角「我要上架」，填帳號（可以用 Email）、密碼、農場名稱和所在地。</li>
+          <li><strong>上架新商品</strong>：登入後在後台按「＋ 上架新商品」，選作物、寫商品名稱和瑕疵類型。</li>
+          <li><strong>填重量與瑕疵程度</strong>：每單位幾公斤、瑕疵是輕微、中度還是明顯。</li>
+          <li><strong>算建議售價</strong>：按「依農業部批發行情算建議售價」，定價助手會用上一次產季的批發價幫你算出參考價格，你可以再自己調整。</li>
+          <li><strong>寫商品介紹</strong>：可以自己寫，也可以按「用 AI 產生介紹」，AI 會誠實寫出瑕疵。</li>
+          <li><strong>確認後送出</strong>：勾選「不是落果、沒有腐爛」才能上架。</li>
+          <li><strong>查看訂單</strong>：後台下方的「收到的預購訂單」會列出訂購人和聯絡方式，出貨前再聯絡對方。</li>
+        </ol>
+        <a class="btn btn-brand mt-2" href="{{ url_for('seller_register') }}">我要上架</a>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="eyebrow">消費者</div>
+        <h2 class="h3 mb-4">怎麼預購</h2>
+        <ol class="guide-steps">
+          <li><strong>挑商品</strong>：到「所有商品」或文旦柚、龍眼、綠竹筍的作物頁，看瑕疵說明和預計出貨時間。</li>
+          <li><strong>按「預購」</strong>：填姓名、聯絡方式（電話或 Email）和數量，不需要註冊。</li>
+          <li><strong>等農家聯絡</strong>：產季到了，農家會依你留的聯絡方式確認出貨。</li>
+        </ol>
+        <div class="panel mt-4">
+          <h3 class="h5">有問題？問 AI 小幫手</h3>
+          <p class="mb-0">每一頁右下角都有「AI 小幫手」，可以問網站怎麼用、三種作物的產季、批發行情和營養。它只根據本站整理的資料回答，價格與營養請以作物頁為準。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-soft">
+  <div class="container reveal">
+    <div class="eyebrow">規則</div>
+    <h2 class="h3 mb-3">哪些可以上架、哪些不行</h2>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="panel h-100">
+        <h3 class="h5">可以：外觀不完美、但可以正常吃</h3>
+        <p class="mb-0">果皮風斑擦痕、形狀不端正、大小或重量不在分級範圍、筍身彎曲等。各作物的詳細規則請看作物頁。</p>
+      </div></div>
+      <div class="col-md-6"><div class="panel h-100">
+        <h3 class="h5" style="color:var(--terra)">不行：會影響食用安全或品質</h3>
+        <p class="mb-0">落果、腐爛、未成熟。這是為了保護消費者，也保護「格外品也很好吃」的信任。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

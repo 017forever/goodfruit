@@ -1,0 +1,251 @@
+[
+  {
+    "id": "pomelo",
+    "name": "文旦柚",
+    "district": "麻豆區",
+    "season": "8～9 月",
+    "intro": "文旦是一種柚子，也是中秋節常吃的水果。台南以麻豆、下營、大內三區為主要產區。",
+    "climate": "2025 年丹娜絲颱風後，麻豆文旦落果高達 9 成，至少減產 8 成。",
+    "defects": [
+      "果皮風斑擦痕",
+      "果形不端正",
+      "重量不在分級範圍內"
+    ],
+    "not_allowed": [
+      "落果",
+      "腐爛",
+      "未成熟"
+    ],
+    "tips": [
+      "果皮油胞越細緻越好。",
+      "想馬上吃選淡黃色，要久放選略黃綠色，放在通風陰涼處可保存 1～2 個月。"
+    ],
+    "sources": [
+      {
+        "title": "丹娜絲颱風衝擊水果產量（關鍵評論網）",
+        "url": "https://www.thenewslens.com/article/255822"
+      },
+      {
+        "title": "麻豆文旦被颱風吹成一地落果（TVBS 健康 2.0）",
+        "url": "https://health.tvbs.com.tw/life/356197"
+      },
+      {
+        "title": "丹娜絲颱風影響文旦減產 8 成（公視新聞）",
+        "url": "https://news.pts.org.tw/article/768157"
+      },
+      {
+        "title": "文旦柚挑選小撇步（臺南區農業改良場）",
+        "url": "https://kmweb.moa.gov.tw/subject/subject.php?id=6240"
+      },
+      {
+        "title": "打包文旦樹，防颱防落果（花蓮區農業改良場）",
+        "url": "https://www.moa.gov.tw/ws.php?id=2508934"
+      }
+    ],
+    "image": "img/pomelo.svg",
+    "market_keyword": "文旦",
+    "season_months": [
+      8,
+      9
+    ],
+    "price_variants": [
+      {
+        "key": "fresh",
+        "label": "文旦",
+        "include": "文旦",
+        "exclude": []
+      }
+    ],
+    "nutrition": {
+      "per100g": "每 100 公克文旦果肉約 34 大卡，含維生素 C 約 51 毫克、維生素 E 約 0.35 毫克、膳食纖維約 1.3 公克、鉀約 132 毫克。一顆中型文旦（約 300 公克）熱量約 100 大卡。",
+      "benefits": [
+        "維生素 C 含量高，台南區農業改良場指出約為蘋果的 17 倍。",
+        "含膳食纖維與果膠，有助腸胃正常運作、幫助消化。",
+        "熱量不如傳言高，一顆中型文旦約 100 大卡。"
+      ],
+      "cautions": [
+        "柚類可能和部分藥物（例如某些降血脂藥、心臟用藥）產生交互作用，正在服藥的人請先詢問醫師或藥師。",
+        "含鉀，腎臟病需要限制鉀的人要注意份量。"
+      ],
+      "sources": [
+        {
+          "title": "文旦維生素 C 是蘋果的 17 倍（台南區農業改良場，食力 foodNEXT 整理）",
+          "url": "https://www.foodnext.net/news/newsfalse/paper/5739623058"
+        },
+        {
+          "title": "來呷文旦：文旦營養與熱量（農業部食農教育教材）",
+          "url": "https://fae.moa.gov.tw/files/kids_edu_material/2070/A001_3.pdf"
+        },
+        {
+          "title": "柚子熱量與營養成分（衛福部食品營養成分資料庫，Hello 醫師整理）",
+          "url": "https://helloyishi.com.tw/healthy-eating/nutrition/pomelo/"
+        },
+        {
+          "title": "柚子易與藥物產生交互作用（TVBS 健康 2.0）",
+          "url": "https://health.tvbs.com.tw/nutrition/311215"
+        }
+      ]
+    }
+  },
+  {
+    "id": "longan",
+    "name": "龍眼",
+    "district": "東山區",
+    "season": "8～9 月（龍眼乾全年）",
+    "intro": "台南市龍眼種植 3,655 公頃、全國第一，最大產區東山區有 1,300 多公頃。東山以柴燒土窯煙燻龍眼乾聞名。",
+    "climate": "龍眼 4、5 月開花，8、9 月結果，大多碰上颱風季。",
+    "defects": [
+      "果粒大小不一",
+      "果皮有斑點的鮮果",
+      "外觀不均的龍眼乾"
+    ],
+    "not_allowed": [
+      "落果",
+      "裂果流汁",
+      "發霉"
+    ],
+    "tips": [
+      "龍眼的經濟價值主要來自龍眼乾，格外品鮮果也適合加工。"
+    ],
+    "sources": [
+      {
+        "title": "台南龍眼種植面積全國第一（自由時報）",
+        "url": "https://news.ltn.com.tw/news/society/breakingnews/5483882"
+      },
+      {
+        "title": "龍眼產季與龍眼乾（天下雜誌）",
+        "url": "https://www.cw.com.tw/article/5083357"
+      },
+      {
+        "title": "東山龍眼乾產業（食力）",
+        "url": "https://www.foodnext.net/issue/paper/5234840909"
+      }
+    ],
+    "image": "img/longan.svg",
+    "market_keyword": "龍眼",
+    "season_months": [
+      8,
+      9
+    ],
+    "price_variants": [
+      {
+        "key": "fresh",
+        "label": "龍眼鮮果",
+        "include": "龍眼",
+        "exclude": [
+          "乾",
+          "肉"
+        ]
+      },
+      {
+        "key": "dried",
+        "label": "龍眼乾（帶殼）",
+        "include": "龍眼乾",
+        "exclude": [],
+        "period": "recent"
+      }
+    ],
+    "nutrition": {
+      "per100g": "每 100 公克新鮮龍眼（約 12～14 顆）約 72 大卡，含維生素 C 約 95 毫克、膳食纖維約 1.8 公克、鉀約 282 毫克。帶殼龍眼乾經過烘焙脫水，每 100 公克約 278 大卡。",
+      "benefits": [
+        "新鮮龍眼的維生素 C 含量高，台南區農業改良場指出約為蘋果的 30 倍。",
+        "含菸鹼素（維生素 B3）及多種胺基酸。",
+        "龍眼乾香氣濃郁，常用在甜湯、糕餅與茶飲。"
+      ],
+      "cautions": [
+        "糖分與熱量偏高，糖尿病患者要注意份量。",
+        "龍眼乾經過脫水，熱量約是鮮果的 4 倍，不宜一次吃太多。",
+        "鉀含量高，腎臟病患者食用前請先詢問醫師或營養師。"
+      ],
+      "sources": [
+        {
+          "title": "龍眼維生素 C 為蘋果 30 倍（台南區農業改良場，食力 foodNEXT 整理）",
+          "url": "https://www.foodnext.net/science/knowledge/paper/5111616413"
+        },
+        {
+          "title": "龍眼、龍眼乾營養比較（衛福部食品營養成分資料庫，早安健康整理）",
+          "url": "https://www.edh.tw/article/36407"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bamboo",
+    "name": "綠竹筍",
+    "district": "關廟區",
+    "season": "4 月下旬～5 月下旬、7 月中旬",
+    "intro": "關廟區綠竹筍栽種面積約 300 公頃，是地方產業三寶之一。",
+    "climate": "乾旱或降雨不穩會讓竹筍延後收成、筍子變小。",
+    "defects": [
+      "大小不一",
+      "彎曲度不符分級"
+    ],
+    "not_allowed": [
+      "腐爛",
+      "切口嚴重褐化"
+    ],
+    "tips": [
+      "選筍殼光滑、外表金黃色、筍身略呈牛角狀、筍尖不綠者。",
+      "切面潔白、沒有褐化和纖維化，口感較細緻。"
+    ],
+    "sources": [
+      {
+        "title": "關廟綠竹筍盛產（自由時報）",
+        "url": "https://news.ltn.com.tw/news/life/breakingnews/4685618"
+      },
+      {
+        "title": "綠竹筍產季（食力）",
+        "url": "https://www.foodnext.net/news/newsnow/paper/5739696952"
+      },
+      {
+        "title": "綠竹筍挑選要點（台灣英文新聞）",
+        "url": "https://www.taiwannews.com.tw/zh/news/4519175"
+      }
+    ],
+    "image": "img/bamboo.svg",
+    "market_keyword": "綠竹筍",
+    "season_months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "price_variants": [
+      {
+        "key": "fresh",
+        "label": "綠竹筍",
+        "include": "綠竹筍",
+        "exclude": [
+          "桶筍"
+        ]
+      }
+    ],
+    "nutrition": {
+      "per100g": "每 100 公克綠竹筍約 22 大卡，含膳食纖維約 1.7 公克，含水量高（約 92%），並含鉀、鋅、鐵、磷及維生素 B 群。",
+      "benefits": [
+        "高纖低熱量：台南區農業改良場指出，和同份量的高麗菜相比，膳食纖維多 5 成，熱量只有 4 分之 1。",
+        "膳食纖維有助腸道蠕動、增加飽足感。",
+        "鉀含量高，有助體內水分代謝。"
+      ],
+      "cautions": [
+        "新鮮竹筍一定要煮熟再吃，生食有安全疑慮。",
+        "鉀含量高，腎臟病患者要注意份量。",
+        "纖維較多，腸胃潰瘍或腸胃敏感的人不要一次吃太多。"
+      ],
+      "sources": [
+        {
+          "title": "綠竹筍高纖低熱量（台南區農業改良場，食力 foodNEXT 整理）",
+          "url": "https://www.foodnext.net/news/newsnow/paper/5739696952"
+        },
+        {
+          "title": "新鮮竹筍須加熱後食用（聯合新聞網元氣網）",
+          "url": "https://health.udn.com/health/story/6037/9753124"
+        },
+        {
+          "title": "竹筍是高鉀食材，腎臟病人不宜多吃（聯合新聞網）",
+          "url": "https://udn.com/news/story/7266/9372200"
+        }
+      ]
+    }
+  }
+]

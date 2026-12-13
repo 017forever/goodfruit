@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}上架管理{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>{{ session.farm_name }}的上架管理</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">我的商品</h2>
+  <a class="btn btn-brand" href="{{ url_for('product_new') }}">＋ 上架新商品</a>
+</div>
+
+{% if products %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>商品</th><th>作物</th><th>瑕疵</th><th>價格</th><th>剩餘</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td>{{ p.title }}</td>
+      <td>{{ crop_map[p.crop_id].name if p.crop_id in crop_map else '' }}</td>
+      <td>{{ p.defect_type }}</td>
+      <td>NT$ {{ p.price }} / {{ p.unit }}</td>
+      <td>{{ p.stock }}</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('product_edit', pid=p._id) }}">編輯</a>
+        <form method="post" action="{{ url_for('product_delete', pid=p._id) }}" class="d-inline"
+              data-msg="確定要刪除「{{ p.title }}」嗎？" onsubmit="return confirm(this.dataset.msg);">
+          <button class="btn btn-sm btn-outline-danger">刪除</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-secondary">還沒有商品，按右上角開始上架。</p>
+{% endif %}
+
+<h2 class="h4 mt-5 mb-3">收到的預購訂單</h2>
+{% if orders %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>下單時間</th><th>商品</th><th>數量</th><th>約重</th><th>訂購人</th><th>聯絡方式</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td class="text-nowrap">{{ o.created_at | tw_time }}</td>
+      <td>{{ o.product_title or '' }}</td>
+      <td>{{ o.qty }}</td>
+      <td>{{ o.kg }} 公斤</td>
+      <td>{{ o.name }}</td>
+      <td>{{ o.contact }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-secondary">目前還沒有人預購你的商品。</p>
+{% endif %}
+</div></section>
+{% endblock %}

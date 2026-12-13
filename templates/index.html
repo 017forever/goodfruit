@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+{# 首頁：深淺區塊交錯，往下滑時每段淡入 #}
+
+<!-- 1 主視覺（深） -->
+<section class="sec sec-dark hero">
+  <div class="container">
+    <div class="eyebrow reveal">台南格外品惜食平台</div>
+    <h1 class="reveal reveal-delay-1">好果不看臉</h1>
+    <p class="lead muted my-4 reveal reveal-delay-2">一場颱風，台南農家損失 14.6 億元。很多果子只是外觀受傷，卻因為「不好看」被留在產地。我們幫農家把它們賣出去。</p>
+    <div class="d-flex flex-wrap gap-3 mb-5 reveal reveal-delay-3">
+      <a class="btn btn-brand btn-lg" href="{{ url_for('products') }}">我要支持格外品</a>
+      <a class="btn btn-outline-brand btn-lg" href="{{ url_for('seller') }}">我是農家，要上架</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="stat">
+        <div class="stat-number"><span data-count="14.6">0</span> 億元</div>
+        <div class="muted">2025 年丹娜絲颱風及豪雨，臺南市農業損失，占全台 45%</div>
+      </div></div>
+      <div class="col-md-4 reveal reveal-delay-1"><div class="stat">
+        <div class="stat-number"><span data-count="9">0</span> 成</div>
+        <div class="muted">麻豆文旦果園的落果比例</div>
+      </div></div>
+      <div class="col-md-4 reveal reveal-delay-2"><div class="stat">
+        <div class="stat-number"><span data-count="3">0</span> 成以上</div>
+        <div class="muted">2025 年全國文旦產量比正常年少</div>
+      </div></div>
+    </div>
+    <p class="small muted mt-4 mb-0">資料來源：
+      <a href="https://www.moa.gov.tw/redirect_files.php?id=57175" target="_blank" rel="noopener">農業部災情報告</a>、
+      <a href="https://health.tvbs.com.tw/life/356197" target="_blank" rel="noopener">TVBS 健康 2.0</a>、
+      <a href="https://udn.com/news/story/7266/9045673" target="_blank" rel="noopener">聯合新聞網</a></p>
+  </div>
+</section>
+
+<!-- 2 為誰而做（淺） -->
+<section class="sec sec-light">
+  <div class="container">
+    <div class="eyebrow reveal">為誰而做</div>
+    <h2 class="sec-title reveal">多數人看外觀挑水果，<br>好果子因此被淘汰</h2>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 reveal"><div class="step">
+        <div class="num">01</div>
+        <h3 class="h4 mt-2">農家子女</h3>
+        <p class="muted mb-0">會用電腦、想幫爸媽，但不知道格外品該怎麼定價、怎麼介紹。這裡用批發行情算建議售價，用 AI 寫好介紹。</p>
+      </div></div>
+      <div class="col-md-6 reveal reveal-delay-1"><div class="step">
+        <div class="num">02</div>
+        <h3 class="h4 mt-2">願意支持的消費者</h3>
+        <p class="muted mb-0">不在意擦痕，在意好不好吃。每件商品都誠實寫出瑕疵，也有每種作物的挑選和保存方法，附上出處。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 三種作物（深） -->
+<section class="sec sec-dark">
+  <div class="container">
+    <div class="eyebrow reveal">台南三種作物</div>
+    <h2 class="sec-title reveal">麻豆文旦・東山龍眼・關廟竹筍</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+      {% for c in crops %}
+      <div class="col reveal {{ 'reveal-delay-' ~ loop.index0 if loop.index0 }}">
+        <a class="card h-100 text-decoration-none" href="{{ url_for('crop_page', crop_id=c.id) }}">
+          <img class="card-img-top" src="{{ url_for('static', filename=c.image) }}" alt="{{ c.name }}插圖">
+          <div class="card-body p-4">
+            <h3 class="h4">{{ c.name }}</h3>
+            <p class="small text-secondary mb-2">台南{{ c.district }}・產季 {{ c.season }}</p>
+            <p class="small mb-0">{{ c.climate }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4 運作流程（淺） -->
+<section class="sec sec-soft">
+  <div class="container">
+    <div class="eyebrow reveal">怎麼運作</div>
+    <h2 class="sec-title reveal">從上架到救回一顆果子，四個步驟</h2>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-3 reveal"><div class="step">
+        <div class="num">01</div><h3 class="h5 mt-2">誠實上架</h3>
+        <p class="small muted mb-0">填寫作物、瑕疵與重量，確認不是落果、沒有腐爛。</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-1"><div class="step">
+        <div class="num">02</div><h3 class="h5 mt-2">行情定價</h3>
+        <p class="small muted mb-0">串接農業部批發行情，依瑕疵程度算出建議售價。</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-2"><div class="step">
+        <div class="num">03</div><h3 class="h5 mt-2">AI 寫介紹</h3>
+        <p class="small muted mb-0">AI 依作物資料寫商品介紹，規定一定要寫出瑕疵。</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-3"><div class="step">
+        <div class="num">04</div><h3 class="h5 mt-2">預購與成果</h3>
+        <p class="small muted mb-0">消費者預購下一季，每筆訂單救回的公斤數計入惜食成果。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 惜食成果（深） -->
+<section class="sec sec-dark">
+  <div class="container">
+    <div class="eyebrow reveal">惜食成果</div>
+    <h2 class="sec-title reveal">目前一起救回的格外品</h2>
+    <div class="row g-4 mt-2">
+      <div class="col-md-4 reveal"><div class="stat">
+        <div class="stat-number"><span data-count="{{ saved.kg }}">0</span> 公斤</div><div class="muted">透過預購救回的格外品重量</div></div></div>
+      <div class="col-md-4 reveal reveal-delay-1"><div class="stat">
+        <div class="stat-number"><span data-count="{{ saved.orders }}">0</span> 筆</div><div class="muted">預購訂單</div></div></div>
+      <div class="col-md-4 reveal reveal-delay-2"><div class="stat">
+        <div class="stat-number"><span data-count="{{ saved.products }}">0</span> 件</div><div class="muted">上架中的格外品</div></div></div>
+    </div>
+    <a class="btn btn-outline-brand mt-5 reveal" href="{{ url_for('impact') }}">看完整成果儀表板</a>
+  </div>
+</section>
+
+<!-- 6 最新上架（淺） -->
+<section class="sec sec-light">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+      <div><div class="eyebrow reveal">最新上架</div><h2 class="sec-title reveal mb-0">正在等待支持的格外品</h2></div>
+      <a class="btn btn-outline-brand reveal" href="{{ url_for('products') }}">看全部商品</a>
+    </div>
+    {% if latest %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for p in latest %}{% include "_product_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">目前還沒有商品。</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 7 常見問題（淺） -->
+<section class="sec sec-soft">
+  <div class="container" style="max-width: 860px;">
+    <div class="eyebrow reveal">常見問題</div>
+    <h2 class="sec-title reveal">買格外品之前，你可能想知道</h2>
+    <div class="faq mt-3 reveal">
+      <details><summary>格外品能吃嗎？</summary>
+        <p class="muted">格外品是外觀或規格不符合市場標準、但品質可以食用的農產品。本站每件商品都會寫出瑕疵類型。</p></details>
+      <details><summary>颱風掉在地上的落果為什麼不能賣？</summary>
+        <p class="muted">落果掉在地上會沾染微生物、可能產生毒素，颱風季的文旦也還沒成熟，所以本站不接受落果上架。</p></details>
+      <details><summary>建議售價是怎麼算的？</summary>
+        <p class="muted">取農業部農產品交易行情「最近一次產季」的交易量加權批發平均價（預購賣的是下一季的貨，淡季零星出貨的價格不具代表性；全年都有交易的龍眼乾則用近 30 天），並排除龍眼肉、桶筍等加工品，乘上每單位公斤數，再依瑕疵程度打折。折扣係數是本站自訂的參考值，農家可以自行調整售價。</p></details>
+      <details><summary>現在是 12 月，為什麼是「預購」？</summary>
+        <p class="muted">文旦、龍眼、竹筍的產季都不在冬天，所以先預購下一季；龍眼乾是加工品，可以全年供應。</p></details>
+      <details><summary>商品介紹是 AI 寫的，可信嗎？</summary>
+        <p class="muted">AI 只能使用作物資料與農家填寫的內容，並規定一定要寫出瑕疵、不可誇大；農家送出前還可以自己修改。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8 行動呼籲（深） -->
+<section class="sec sec-dark text-center">
+  <div class="container">
+    <h2 class="sec-title reveal">好果不看臉，一起少浪費一顆果子</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 reveal reveal-delay-1">
+      <a class="btn btn-brand btn-lg" href="{{ url_for('products') }}">我要支持</a>
+      <a class="btn btn-outline-brand btn-lg" href="{{ url_for('seller') }}">我要上架</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

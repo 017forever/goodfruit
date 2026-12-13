@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}所有商品{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>所有格外品</h1></div></section>
+<section class="sec-light py-5"><div class="container">
+
+
+<div class="d-flex flex-wrap gap-2 mb-3" id="filters">
+  <button class="btn btn-sm {{ 'btn-brand' if not selected else 'btn-outline-brand' }}" data-filter="">全部</button>
+  {% for c in crops %}
+  <button class="btn btn-sm {{ 'btn-brand' if selected == c.id else 'btn-outline-brand' }}" data-filter="{{ c.id }}">{{ c.name }}（{{ c.district }}）</button>
+  {% endfor %}
+</div>
+
+{% if products %}
+<div class="row row-cols-1 row-cols-md-3 g-3" id="product-list">
+  {% for p in products %}{% include "_product_card.html" %}{% endfor %}
+</div>
+<p class="text-secondary d-none" id="empty-msg">這個作物目前沒有商品。</p>
+{% else %}
+<p class="text-secondary">目前還沒有商品。</p>
+{% endif %}
+</div></section>
+{% endblock %}
+{% block scripts %}
+<script>window.INITIAL_FILTER = "{{ selected }}";</script>
+<script src="{{ url_for('static', filename='js/filter.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="文旦柚插圖">
+  <rect width="200" height="160" fill="#FBF0DC"/>
+  <path d="M100 36 C70 40 52 70 54 100 C56 128 78 142 100 142 C122 142 144 128 146 100 C148 70 130 40 100 36 Z" fill="#D9D86A" stroke="#7A5A3A" stroke-width="3"/>
+  <path d="M84 104 q6 8 16 6" fill="none" stroke="#B9A94C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 38 L100 24" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 28 C112 14 132 14 138 22 C126 32 110 32 100 28 Z" fill="#7FA650" stroke="#4F6B33" stroke-width="2.5"/>
+  <circle cx="122" cy="76" r="3" fill="#B9A94C"/><circle cx="78" cy="84" r="3" fill="#B9A94C"/><circle cx="112" cy="118" r="3" fill="#B9A94C"/>
+</svg>
