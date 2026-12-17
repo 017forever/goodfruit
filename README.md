@@ -4,7 +4,8 @@
 本網站讓農家子女幫爸媽上架格外品、誠實標示瑕疵，消費者可以篩選與預購下一季產品。
 對應 SDG 12.3（減少糧食損失）與 SDG 13（氣候行動）。
 
-- 線上網址：（部署後填入 Render 網址）
+- 線上網址：https://goodfruit.onrender.com
+- GitHub：https://github.com/017forever/goodfruit
 - 技術：Flask、MongoDB（本機 / Atlas）、Jinja2、Bootstrap 5、JavaScript、Chart.js、農業部開放資料 API、Groq LLM、Render
 
 ## 功能
