@@ -17,6 +17,13 @@ document.addEventListener("DOMContentLoaded", () => {
   toggle.addEventListener("click", () => open(true));
   document.getElementById("chat-close").addEventListener("click", () => open(false));
 
+  // 保險：就算 AI 還是用了 Markdown，也轉成好讀的純文字
+  function plain(t) {
+    return t.replace(/\*\*(.+?)\*\*/g, "$1")
+            .replace(/^#+\s*/gm, "")
+            .replace(/^\s*[-*]\s+/gm, "・");
+  }
+
   function add(text, who) {
     const div = document.createElement("div");
     div.className = "msg " + who;
@@ -40,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "AI 暫時無法使用");
-      wait.textContent = data.answer;
+      wait.textContent = plain(data.answer);
       wait.classList.remove("wait");
       history.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
     } catch (err) {

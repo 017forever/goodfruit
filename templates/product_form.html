@@ -88,5 +88,5 @@
 {% endblock %}
 {% block scripts %}
 <script>window.AI_URL = "{{ url_for('ai_description') }}"; window.PRICE_BASE = "{{ url_for('api_price', crop_id='CROP') }}";</script>
-<script src="{{ url_for('static', filename='js/seller.js') }}"></script>
+<script src="{{ url_for('static', filename='js/seller.js', v=asset_version) }}"></script>
 {% endblock %}

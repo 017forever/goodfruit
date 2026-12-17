@@ -75,8 +75,8 @@ goodfruit/
 2. 把專案上傳 GitHub（`.env` 不要上傳，`.gitignore` 已排除）。
 3. Render → New → Web Service → 連到 GitHub repo，設定：
    - Build Command：`pip install -r requirements.txt`
-   - Start Command：`gunicorn app:app`
-   - Environment Variables：`MONGO_URI`（Atlas 字串）、`GROQ_API_KEY`、`SECRET_KEY`（登入 session 會用它簽章，務必設定一串隨機文字）、`PYTHON_VERSION=3.12.6`
+   - Start Command：`gunicorn app:app --timeout 120`（AI 小幫手第一次要抓行情，預設 30 秒可能不夠）
+   - Environment Variables：`MONGO_URI`（Atlas 字串）、`GROQ_API_KEY`、`MONGO_DB=goodfruit`、`GROQ_MODEL`、`GROQ_CHAT_MODEL`、`SECRET_KEY`（登入 session 會用它簽章，務必設定一串隨機文字）、`PYTHON_VERSION=3.12.6`
 4. 部署完成後，在自己電腦把 `.env` 的 `MONGO_URI` 改成 Atlas 字串，執行一次 `uv run python seed.py`，作物資料就會進到雲端資料庫。
 
 注意：Render 免費方案 15 分鐘沒有流量會休眠，demo 前先打開網址叫醒它。

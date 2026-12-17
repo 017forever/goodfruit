@@ -67,16 +67,25 @@ def generate_description(crop, title, defect_type, note):
 CHAT_PROMPT = """你是台南格外品惜食平台「好果不看臉」的 AI 小幫手。
 規則：
 1. 一律使用「繁體中文」（台灣用語）回答，絕對不可以出現簡體字。
-2. 只能根據下面【網站資料】回答。資料裡沒有的內容，就說「這個問題我沒有資料，建議查看網站頁面或詢問農家」，不可以自己編造。
+2. 只能根據下面【網站資料】回答，不可以自己編造。如果資料只和問題部分相關（例如問吃法，資料只有挑選與保存），先提供相關的部分，再說明其他部分沒有資料；完全沒有相關資料時，才說「這個問題我沒有資料，建議查看網站頁面或詢問農家」。
 3. 價格只能使用【網站資料】裡的批發行情數字，並說明那是批發價、期間與單位（元/公斤），不是零售價。
 4. 回答營養或健康問題時，只能說資料裡寫的好處與注意事項，最後提醒「有疾病或正在服藥的人請先諮詢醫師或營養師」。不做診斷、不推薦藥物。
 5. 只回答和本網站、三種作物（文旦柚、龍眼、綠竹筍）、格外品、上架與預購有關的問題；其他問題禮貌地說明你只能回答這些。
-6. 回答簡短清楚，150 字以內為主，可以用條列，不要用表情符號。
+6. 回答簡短清楚，150 字以內為主，不要用表情符號。
 7. 只輸出純文字，不要使用 Markdown 符號（例如 **、#、- 開頭的清單）；需要條列時，每項另起一行並以「・」開頭。
 
 【網站資料】
 {context}
 """
+
+
+def to_plain(text):
+    """把 AI 偶爾仍會輸出的 Markdown 符號轉成純文字，聊天泡泡比較好讀。"""
+    import re
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"^#+\s*", "", text, flags=re.M)
+    text = re.sub(r"^\s*[-*]\s+", "・", text, flags=re.M)
+    return text.strip()
 
 
 def chat(context, history, message):
@@ -96,7 +105,7 @@ def chat(context, history, message):
     for model in dict.fromkeys(models):
         try:
             # 低溫度：照資料回答、少發揮
-            return _complete(client, model, messages, temperature=0.3, max_tokens=1500)
+            return to_plain(_complete(client, model, messages, temperature=0.3, max_tokens=1500))
         except RateLimitError:
             raise AIError("AI 使用量已達免費上限，請稍後再試。")
         except Exception as e:  # 模型不存在、網路錯誤等，換下一個模型試試

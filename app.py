@@ -139,6 +139,14 @@ def tw_time(dt):
     return dt.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
 
 
+ASSET_VERSION = "20261217"  # 改了 CSS／JS 就換這個數字，瀏覽器會重新下載
+
+
+@app.context_processor
+def inject_asset_version():
+    return {"asset_version": ASSET_VERSION}
+
+
 @app.context_processor
 def inject_crops():
     # 讓每個模板都能用 crop_map 把 crop_id 轉成作物名稱
